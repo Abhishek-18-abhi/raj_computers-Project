@@ -1,4 +1,5 @@
 const { spawn } = require("child_process");
+const fs = require("fs");
 const path = require("path");
 const readline = require("readline");
 const sql = require("mssql");
@@ -8,6 +9,7 @@ const DEFAULT_CONNECTION_STRING =
   "Server=(localdb)\\MSSQLLocalDB;Database=classesDB;Integrated Security=True;";
 
 const CLOUD_HOST = process.env.DB_HOST || process.env.SQLSERVER_HOST || "";
+const CLOUD_DB_NAME = process.env.DB_NAME || "classesDB";
 
 class SqlWorkerClient {
   constructor(connectionString) {
@@ -95,21 +97,75 @@ class SqlWorkerClient {
   }
 }
 
+function getCloudConfig(database) {
+  return {
+    server: CLOUD_HOST,
+    port: Number(process.env.DB_PORT) || 1433,
+    database,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    connectionTimeout: 15000,
+    requestTimeout: 30000,
+    options: {
+      encrypt: process.env.DB_ENCRYPT !== "false",
+      trustServerCertificate: process.env.DB_TRUST_CERT !== "false",
+    },
+  };
+}
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function initCloudSchemaWithRetry(maxAttempts = 12) {
+  const schemaPath = path.join(__dirname, "database", "schema.sql");
+  const rawSql = fs.readFileSync(schemaPath, "utf8");
+  const batches = rawSql
+    .split(/^\s*GO\s*$/im)
+    .map((b) => b.trim())
+    .filter((b) => b.length > 0 && !/^USE\s+/i.test(b));
+
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    let masterPool = null;
+    try {
+      masterPool = await new sql.ConnectionPool(getCloudConfig("master")).connect();
+      const safeDb = CLOUD_DB_NAME.replace(/\]/g, "]]");
+      await masterPool
+        .request()
+        .query(`IF DB_ID(N'${CLOUD_DB_NAME.replace(/'/g, "''")}') IS NULL CREATE DATABASE [${safeDb}];`);
+      await masterPool.close();
+      masterPool = null;
+
+      const dbPool = await new sql.ConnectionPool(getCloudConfig(CLOUD_DB_NAME)).connect();
+      for (const batch of batches) {
+        if (/CREATE\s+DATABASE\s+/i.test(batch)) continue;
+        await dbPool.request().query(batch);
+      }
+      console.log(`Connected to SQL Server (${CLOUD_HOST}) and verified ${CLOUD_DB_NAME} schema.`);
+      return dbPool;
+    } catch (err) {
+      lastErr = err;
+      if (masterPool) {
+        try {
+          await masterPool.close();
+        } catch {}
+      }
+      console.warn(
+        `SQL Server connection attempt ${attempt}/${maxAttempts} failed: ${err.message}`
+      );
+      if (attempt < maxAttempts) {
+        await delay(5000);
+      }
+    }
+  }
+  throw lastErr;
+}
+
 let cloudPoolPromise = null;
 function getCloudPool() {
   if (!cloudPoolPromise) {
-    const config = {
-      server: CLOUD_HOST,
-      port: Number(process.env.DB_PORT) || 1433,
-      database: process.env.DB_NAME || "classesDB",
-      user: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,
-      options: {
-        encrypt: process.env.DB_ENCRYPT !== "false",
-        trustServerCertificate: process.env.DB_TRUST_CERT === "true",
-      },
-    };
-    cloudPoolPromise = new sql.ConnectionPool(config).connect().catch((err) => {
+    cloudPoolPromise = initCloudSchemaWithRetry().catch((err) => {
       cloudPoolPromise = null;
       throw err;
     });
@@ -138,4 +194,12 @@ async function query(sqlText, params = {}) {
   return localWorker.query(sqlText, params);
 }
 
-module.exports = { query };
+function init() {
+  if (CLOUD_HOST) {
+    getCloudPool().catch((err) => {
+      console.error("Initial SQL Server connection failed (will retry on request):", err.message);
+    });
+  }
+}
+
+module.exports = { query, init };

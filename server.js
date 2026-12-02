@@ -11,8 +11,8 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || "0.0.0.0";
 const ROOT_DIR = __dirname;
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(ROOT_DIR, "uploads");
 app.set("trust proxy", 1);
-const UPLOAD_DIR = path.join(ROOT_DIR, "uploads");
 
 if (!fs.existsSync(UPLOAD_DIR)) {
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -104,6 +104,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use("/uploads", express.static(UPLOAD_DIR));
 app.use(express.static(ROOT_DIR));
 
 app.get("/health", (_req, res) => {
@@ -327,4 +328,5 @@ app.use((err, _req, res, _next) => {
 
 app.listen(PORT, HOST, () => {
   console.log(`Server running at http://127.0.0.1:${PORT}`);
+  db.init();
 });
