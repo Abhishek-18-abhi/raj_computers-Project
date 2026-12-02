@@ -1,0 +1,15 @@
+{
+  "name": "classes-website",
+  "version": "1.0.0",
+  "description": "Raj Computers Academy website with Node.js, Express, and Microsoft SQL Server (classesDB)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mssql": "^12.8.4",
+    "multer": "^2.5.0"
+  }
+}

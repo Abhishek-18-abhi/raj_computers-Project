@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Website</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+	<style>
+        .page-banner {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 26px 20px;
+            text-align: center;
+        }
+        .page-banner h1 {
+            color: #ffffff;
+            font-size: 1.9rem;
+            margin: 0;
+        }
+        .page-banner p {
+            color: #cbd5e1;
+            margin: 6px 0 0;
+        }
+        .reg-card {
+            background: #ffffff;
+            padding: 34px 32px;
+            max-width: 520px;
+            width: 92%;
+            margin: 30px auto 50px;
+            display: block;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            color: #1e293b;
+            text-align: left;
+        }
+        .reg-card label {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #334155;
+            display: block;
+        }
+        input[type="submit"] {
+            background-color: #16a34a;
+            color: #ffffff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #15803d;
+            transform: translateY(-1px);
+        }
+        .login-link-btn {
+            background-color: #e11d48;
+            padding: 10px 26px;
+            color: #ffffff;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .login-link-btn:hover {
+            background-color: #be123c;
+        }
+    </style>
+</head>
+<body>
+	<nav>
+		<a href="index.html"><img src="images/logo1.webp"></a>
+		<i class="fa fa-bars" id="menu-icon"></i>
+		<div class="nav-links" id="nav-links">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="about.html">About</a></li>
+				<li><a href="course.html">Course</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li><a href="gallery.html">Gallery</a></li>
+				<li><a href="login.html">Login</a></li>
+			</ul>
+		</div>
+	</nav>
+
+<div class="page-banner">
+    <h1>Student Registration</h1>
+    <p>Create your account to access online MCQ exams</p>
+</div>
+
+<div id="status-msg" style="max-width:520px;width:92%;margin:16px auto;padding:12px;border-radius:8px;display:none;font-weight:bold;text-align:center;"></div>
+
+<form class="reg-card" action="/register" method="post">
+	<label>Full Name</label>
+	<input type="text" name="name" value="" placeholder="Enter your full name" required>
+	<label>Password</label>
+	<input type="password" name="pass" value="" placeholder="Create a password" required>
+	<label>Phone</label>
+	<input type="tel" name="phone" value="" placeholder="Enter phone number" required>
+	<label>Email</label>
+	<input type="email" name="email" value="" placeholder="Enter email address" required>
+    <label>Course</label>
+    <select name="course" required>
+        <option value="">Select Course</option>
+        <option value="web development">Web Development</option>
+        <option value="graphic design">Graphic Design</option>
+        <option value="mobile app development">Mobile App Development</option>
+        <option value="cloud computing">Cloud Computing</option>
+        <option value="artificial intelligence">Artificial Intelligence</option>
+        <option value="Desktop Application Development">Desktop Application Development</option>
+        <option value="Raj Certified IT Program">Raj Certified IT Program</option>
+        <option value="SIP">SIP</option>
+        <option value="Digital Marketing">Digital Marketing</option>
+        <option value="full stack development">Full Stack Development</option>
+        <option value="data analytics">Data Analytics</option>
+    </select>
+    <label>Other Course / Language (Optional)</label>
+    <input type="text" name="other_course" value="" placeholder="e.g. C, C++, Java">
+	<input type="submit" name="submit" value="Register">
+    <div style="text-align:center;margin-top:12px;color:#64748b;">
+        Already registered? Login below:<br>
+        <a class="login-link-btn" href="login.html">Login</a>
+    </div>
+</form>
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const msg = document.getElementById('status-msg');
+    if (params.get('error') === 'exists') {
+        msg.style.display = 'block';
+        msg.style.background = '#f8d7da';
+        msg.style.color = '#721c24';
+        msg.textContent = 'This email is already registered. Please login instead.';
+    } else if (params.get('error') === 'missing') {
+        msg.style.display = 'block';
+        msg.style.background = '#f8d7da';
+        msg.style.color = '#721c24';
+        msg.textContent = 'Please fill in all required fields and select a course.';
+    }
+</script>
+<script src="nav.js"></script>
+</body>
+</html>

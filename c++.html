@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>C++ Language MCQ Paper</title>
+    <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      margin: 0;
+      padding: 32px 16px;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+    form {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #0f172a;
+      margin-top: 0;
+    }
+    section {
+      background-color: #ffffff;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    ol {
+      padding-left: 22px;
+      margin: 0;
+    }
+    li {
+      margin: 0 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 600;
+    }
+    li:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 400;
+      margin: 8px 0 0 4px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    label:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    label:has(input:checked) {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="file"] {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    input[type="radio"] {
+      margin: 0;
+      accent-color: #2563eb;
+    }
+    input[type="submit"] {
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    input[type="submit"]:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+</style>
+</head>
+<body>
+<h2 style="text-align:center;">C++ Language – MCQ Question Paper (10 Marks)</h2>
+<form action="/submit-exam" method="post" enctype="multipart/form-data">
+<input type="hidden" name="exam" value="c++">
+<section>
+            Name: <input type="text" id="student-name" name="name" value="" placeholder="Enter Your Name" required><br>
+            Photo:<input type="file" name="image" accept="image/*">
+</section>
+        <section>
+            <ol>
+            <li>Which feature of OOP allows using the same function name for different tasks?<br>
+                <label><input type="radio" name="q1" value="Encapsulation"> Encapsulation</label>
+                <label><input type="radio" name="q1" value="Polymorphism"> Polymorphism</label>
+                <label><input type="radio" name="q1" value="Inheritance"> Inheritance</label>
+                <label><input type="radio" name="q1" value="Abstraction"> Abstraction</label></li>
+
+            <li>Which of the following is not a valid access specifier in C++?<br>
+                <label><input type="radio" name="q2" value="private"> private</label>
+                <label><input type="radio" name="q2" value="protected"> protected</label>
+                <label><input type="radio" name="q2" value="public"> public</label>
+                <label><input type="radio" name="q2" value="friend"> friend</label></li>
+
+            <li>Which operator is overloaded for object assignment in C++?<br>
+                <label><input type="radio" name="q3" value="+"> +</label>
+                <label><input type="radio" name="q3" value="="> =</label>
+                <label><input type="radio" name="q3" value="=="> ==</label>
+                <label><input type="radio" name="q3" value="->"> -&gt;</label></li>
+
+            <li>Which keyword is used to declare a constant in C++?<br>
+                <label><input type="radio" name="q4" value="const"> const</label>
+                <label><input type="radio" name="q4" value="#define"> #define</label>
+                <label><input type="radio" name="q4" value="constant"> constant</label>
+                <label><input type="radio" name="q4" value="final"> final</label></li>
+
+            <li>Which function is automatically called when an object is created?<br>
+                <label><input type="radio" name="q5" value="Destructor"> Destructor</label>
+                <label><input type="radio" name="q5" value="Constructor"> Constructor</label>
+                <label><input type="radio" name="q5" value="Operator()"> Operator()</label>
+                <label><input type="radio" name="q5" value="Init()"> Init()</label></li>
+
+            <li>Which of these is used for dynamic memory allocation in C++?<br>
+                <label><input type="radio" name="q6" value="malloc()"> malloc()</label>
+                <label><input type="radio" name="q6" value="calloc()"> calloc()</label>
+                <label><input type="radio" name="q6" value="new"> new</label>
+                <label><input type="radio" name="q6" value="alloc()"> alloc()</label></li>
+
+            <li>Which operator is used to access members of a class through a pointer?<br>
+                <label><input type="radio" name="q7" value="->"> -&gt;</label>
+                <label><input type="radio" name="q7" value="."> .</label>
+                <label><input type="radio" name="q7" value="*"> *</label>
+                <label><input type="radio" name="q7" value="&amp;"> &amp;</label></li>
+
+            <li>Which feature of OOP is demonstrated by function overriding?<br>
+                <label><input type="radio" name="q8" value="Abstraction"> Abstraction</label>
+                <label><input type="radio" name="q8" value="Encapsulation"> Encapsulation</label>
+                <label><input type="radio" name="q8" value="Runtime Polymorphism"> Runtime Polymorphism</label>
+                <label><input type="radio" name="q8" value="Data hiding"> Data hiding</label></li>
+
+            <li>Which header file is needed for using cout and cin?<br>
+                <label><input type="radio" name="q9" value="stdio.h"> stdio.h</label>
+                <label><input type="radio" name="q9" value="iostream"> iostream</label>
+                <label><input type="radio" name="q9" value="conio.h"> conio.h</label>
+                <label><input type="radio" name="q9" value="streamio"> streamio</label></li>
+
+            <li>Which symbol is used for the scope resolution operator?<br>
+                <label><input type="radio" name="q10" value="."> .</label>
+                <label><input type="radio" name="q10" value="->"> -&gt;</label>
+                <label><input type="radio" name="q10" value="::"> ::</label>
+                <label><input type="radio" name="q10" value=":"> :</label></li>
+            </ol>
+        </section>
+        <section>
+          <input type="submit" name="submit" value="Submit">
+        </section>
+</form>
+<script>
+const isLocalPreview = window.location.port === '5500' || window.location.protocol === 'file:';
+const apiBase = isLocalPreview ? 'http://127.0.0.1:3000' : '';
+const examForm = document.querySelector('form[action="/submit-exam"]');
+if (examForm && apiBase) examForm.action = apiBase + '/submit-exam';
+fetch(apiBase + '/api/session', { credentials: 'include' }).then(r => r.json()).then(d => {
+    if (d.studentName) {
+        const el = document.getElementById('student-name');
+        if (el && !el.value) el.value = d.studentName;
+    }
+}).catch(() => {});
+</script>
+</body>
+</html>

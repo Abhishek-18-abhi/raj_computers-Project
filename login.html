@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Login Page</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+    .login-card {
+        background: #ffffff;
+        padding: 34px 32px;
+        border-radius: 14px;
+        box-shadow: 0 14px 35px rgba(15, 23, 42, 0.24);
+        color: #1e293b;
+        max-width: 440px;
+        width: 92%;
+        margin: 28px auto 18px;
+        text-align: left;
+    }
+    .login-card h2 {
+        margin-bottom: 18px;
+        text-align: center;
+        color: #0f172a;
+        font-size: 1.5rem;
+    }
+    .login-card label {
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: #334155;
+        display: block;
+    }
+    .login-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+    }
+    .btn-login, .btn-register {
+        flex: 1;
+        text-align: center;
+        background-color: #e11d48;
+        color: #ffffff;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-register {
+        background-color: #2563eb;
+    }
+    .btn-login:hover {
+        background-color: #be123c;
+        transform: translateY(-1px);
+    }
+    .btn-register:hover {
+        background-color: #1d4ed8;
+        transform: translateY(-1px);
+    }
+</style>
+</head>
+<body>
+    <section class="sub-header">
+	<nav>
+		<a href="index.html"><img src="images/logo1.webp"></a>
+		<i class="fa fa-bars" id="menu-icon"></i>
+		<div class="nav-links" id="nav-links">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="about.html">About</a></li>
+				<li><a href="course.html">Course</a></li>
+				<li><a href="contact.html">Contact</a></li>
+				<li><a href="gallery.html">Gallery</a></li>
+				<li><a href="login.html">Login</a></li>
+			</ul>			
+		</div>
+	</nav><br>
+
+        <div id="login-msg" style="max-width:450px;margin:10px auto;padding:10px;border-radius:6px;display:none;font-weight:bold;"></div>
+
+        <form class="login-card" action="/login" method="post">
+            <h2>Student Exam Login</h2>
+            <label>Name or Email</label>
+            <input type="text" name="name" placeholder="Enter your name or email" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+            <label>Select Exam</label>
+            <select name="exam" required>
+                <option value="">Select Exam</option>
+                <option value="c">C Language</option>
+                <option value="c++">C++ Language</option>
+                <option value="java">Java</option>
+                <option value="web">Web Technologies</option>
+            </select>
+            <div class="login-actions">
+                <button type="submit" name="submit" value="submit" class="btn-login">Login</button>
+                <a href="registration.html" class="btn-register">Register</a>
+            </div>
+            <h5 style="margin-top:14px;text-align:center;color:#64748b;font-weight:500;">New student? Click Register to create your account.</h5>
+        </form>
+        <script>
+            const loginParams = new URLSearchParams(window.location.search);
+            const loginMsg = document.getElementById('login-msg');
+            if (loginParams.get('registered') === '1') {
+                loginMsg.style.display = 'block';
+                loginMsg.style.background = '#d4edda';
+                loginMsg.style.color = '#155724';
+                loginMsg.textContent = 'Registration successful! Please login to start your exam.';
+            } else if (loginParams.get('error') === 'invalid') {
+                loginMsg.style.display = 'block';
+                loginMsg.style.background = '#f8d7da';
+                loginMsg.style.color = '#721c24';
+                loginMsg.textContent = 'Name/Email or Password is incorrect.';
+            } else if (loginParams.get('error') === 'select_exam') {
+                loginMsg.style.display = 'block';
+                loginMsg.style.background = '#fff3cd';
+                loginMsg.style.color = '#856404';
+                loginMsg.textContent = 'Please select an exam before submitting.';
+            }
+        </script>
+    </section>
+
+<!---Start of footer--->
+<section>
+	<div class="icons">
+		<a href="https://www.facebook.com/raj.dahisar" target="_blank"><i class="fa fa-facebook"></i></a>
+		<a href="https://www.instagram.com/raj_dahisar/" target="_blank"><i class="fa fa-instagram"></i></a>
+		<a href="https://www.linkedin.com/in/raj-dahisar-7b732b1b1/?originalSubdomain=in" target="_blank"><i class="fa fa-linkedin"></i></a>
+		<a href="https://www.youtube.com/@rajdahisar7700" target="_blank"><i class="fa fa-youtube"></i></a>
+	</div>
+	<h4>Made with <i class="fa fa-heart"></i> Raj Computers Academy Dahisar East</h4>
+</section>
+<!---End of Footer--->
+<script src="nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>C Language MCQ Paper</title>
+    <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      margin: 0;
+      padding: 32px 16px;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+    form {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #0f172a;
+      margin-top: 0;
+    }
+    section {
+      background-color: #ffffff;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      font-size: 17px;
+      line-height: 1.6;
+    }
+    ol {
+      padding-left: 22px;
+      margin: 0;
+    }
+    li {
+      margin: 0 0 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #f1f5f9;
+      font-weight: 600;
+    }
+    li:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 400;
+      margin: 8px 0 0 4px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    label:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    label:has(input:checked) {
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+    input[type="text"], input[type="file"] {
+      display: block;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    input[type="radio"] {
+      margin: 0;
+      accent-color: #2563eb;
+    }
+    input[type="submit"] {
+      background-color: #2563eb;
+      color: #ffffff;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    input[type="submit"]:hover {
+      background-color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+</style>
+</head>
+<body>
+<form action="/submit-exam" method="post" enctype="multipart/form-data">
+<input type="hidden" name="exam" value="c">
+<section>
+<h2 style="text-align:center;">C Language – MCQ Question Paper (10 Marks)</h2>
+Name: <input type="text" id="student-name" name="name" value="" placeholder="Enter Your Name" required><br>
+Photo:<input type="file" name="image" accept="image/*">
+</section>
+<section>
+        <ol>
+        <li>Which of the following is a valid C identifier?<br>
+           <label><input type="radio" name="q1" value="123var"> 123var</label>
+           <label><input type="radio" name="q1" value="var_123"> var_123</label>
+           <label><input type="radio" name="q1" value="@value"> @value</label>
+           <label><input type="radio" name="q1" value="$count"> $count</label>
+        </li>
+        <li>The format specifier %f in printf is used for:<br>
+            <label><input type="radio" name="q2" value="Integer"> Integer</label>
+            <label><input type="radio" name="q2" value="Float"> Float</label>
+            <label><input type="radio" name="q2" value="Character"> Character</label>
+            <label><input type="radio" name="q2" value="String"> String</label>
+        </li>
+        <li>What will be the output?<br>
+            int a = 5;
+            printf("%d", a++ + ++a);
+            <br>
+            <label><input type="radio" name="q3" value="11"> 11</label>
+            <label><input type="radio" name="q3" value="12"> 12</label>
+            <label><input type="radio" name="q3" value="Undefined behavior"> Undefined behavior</label>
+            <label><input type="radio" name="q3" value="13"> 13</label>
+        </li>
+        <li>malloc() is defined in:<br>
+            <label><input type="radio" name="q4" value="stdlib.h"> stdlib.h</label>
+            <label><input type="radio" name="q4" value="stdio.h"> stdio.h</label>
+            <label><input type="radio" name="q4" value="malloc.h"> malloc.h</label>
+            <label><input type="radio" name="q4" value="string.h"> string.h</label>
+        </li>
+        <li>Operator to access structure members via pointer:<br>
+            <label><input type="radio" name="q5" value="."> .</label>
+            <label><input type="radio" name="q5" value="->"> -&gt;</label>
+            <label><input type="radio" name="q5" value="*"> *</label>
+            <label><input type="radio" name="q5" value="&amp;"> &amp;</label>
+        </li>
+        <li>Default return type of a function in C:<br>
+            <label><input type="radio" name="q6" value="int"> int</label>
+            <label><input type="radio" name="q6" value="float"> float</label>
+            <label><input type="radio" name="q6" value="void"> void</label>
+            <label><input type="radio" name="q6" value="double"> double</label>
+        </li>
+        <li>Loop that executes at least once:<br>
+            <label><input type="radio" name="q7" value="for"> for</label>
+            <label><input type="radio" name="q7" value="while"> while</label>
+            <label><input type="radio" name="q7" value="do-while"> do-while</label>
+            <label><input type="radio" name="q7" value="None"> None</label>
+        </li>
+        <li>sizeof(char) returns:<br>
+            <label><input type="radio" name="q8" value="2"> 2</label>
+            <label><input type="radio" name="q8" value="1"> 1</label>
+            <label><input type="radio" name="q8" value="Depends on compiler"> Depends on compiler</label>
+            <label><input type="radio" name="q8" value="0"> 0</label>
+        </li>
+        <li>Keyword for constants:<br>
+            <label><input type="radio" name="q9" value="constant"> constant</label>
+            <label><input type="radio" name="q9" value="const"> const</label>
+            <label><input type="radio" name="q9" value="#constant"> #constant</label>
+            <label><input type="radio" name="q9" value="final"> final</label>
+        </li>
+        <li>Function to compare two strings:<br>
+            <label><input type="radio" name="q10" value="strcmp()"> strcmp()</label>
+            <label><input type="radio" name="q10" value="strcomp()"> strcomp()</label>
+            <label><input type="radio" name="q10" value="compare()"> compare()</label>
+            <label><input type="radio" name="q10" value="strncmp()"> strncmp()</label>
+        </li>
+    </ol>
+</section>
+<section>
+<input type="submit" name="submit" value="Submit">
+</section>
+</form>
+<script>
+const isLocalPreview = window.location.port === '5500' || window.location.protocol === 'file:';
+const apiBase = isLocalPreview ? 'http://127.0.0.1:3000' : '';
+const examForm = document.querySelector('form[action="/submit-exam"]');
+if (examForm && apiBase) examForm.action = apiBase + '/submit-exam';
+fetch(apiBase + '/api/session', { credentials: 'include' }).then(r => r.json()).then(d => {
+    if (d.studentName) {
+        const el = document.getElementById('student-name');
+        if (el && !el.value) el.value = d.studentName;
+    }
+}).catch(() => {});
+</script>
+</body>
+</html>
